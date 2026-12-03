@@ -2,7 +2,8 @@ schema_version: 1
 
 context:
   name: atomistics
-  version: 0.4.0
+  version: "0.4.1"
+  python_min: "3.12"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +11,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/atomistics-${{ version }}.tar.gz
-  sha256: 9d9ceb188e1ad6ab3c6e700550eab5591892ce1f0944b2161b66b7aadd2c950c
+  sha256: 721c16752ac25ab0565dec6d088787f3d382c2f086504796e924a0e5c41f1bb7
 
 build:
   number: 0
@@ -29,10 +30,10 @@ requirements:
     - hatch-vcs
   run:
     - python >=${{ python_min }}
-    - ase >=3.23.0,<3.30.0
+    - ase >=3.23.0,<3.31.0
     - numpy >=1.26.4,<2.6.0
     - scipy >=1.11.2,<1.19.0
-    - spglib >=2.0.2,<2.8.0
+    - spglib >=2.0.2,<2.9.0
 tests:
   - python:
       imports:
